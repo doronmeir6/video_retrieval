@@ -5,7 +5,7 @@ import numpy as np
 
 class ClipEmbedder:
     def __init__(self, model_name="ViT-B-32", pretrained="openai", device=None):
-        self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.device = device or "cuda" if torch.cuda.is_available() else "cpu"
         self.model, _, self.preprocess = open_clip.create_model_and_transforms(
             model_name, pretrained=pretrained
         )

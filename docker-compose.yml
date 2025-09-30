@@ -1,0 +1,19 @@
+services:
+
+  video_retrieval:
+    build: .
+    container_name: video_retrieval
+    ports:
+      - "7860:7860"
+    volumes:
+      - ./data:/app/data
+      - ./videos:/app/videos
+    environment:
+      - KMP_DUPLICATE_LIB_OK=TRUE
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
+      - ENV PYTHONPATH=/app
+    restart: unless-stopped
+    command: python ui/app.py
+    # For GPU on Compose v2+, uncomment:
+    # gpus: "all"

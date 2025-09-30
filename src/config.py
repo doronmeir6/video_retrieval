@@ -11,7 +11,12 @@ STRIDE_SEC = 10
 FRAMES_PER_WINDOW = 6
 
 # model
-OPENCLIP_MODEL = "ViT-B-32"
+
+# config.py
+from pathlib import Path
+INDEX_DIR = str((Path(__file__).resolve().parent.parent / "data" / "index").resolve())
+OPENCLIP_MODEL = "ViT-B-32-quickgelu"
 OPENCLIP_PRETRAINED = "openai"
+
 
 TOP_K = 5
